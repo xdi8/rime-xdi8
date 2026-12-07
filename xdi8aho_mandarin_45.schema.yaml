@@ -1,0 +1,47 @@
+__include: xdi8aho_mandarin.schema:/
+
+schema:
+  schema_id: xdi8aho_mandarin_45
+  name: 希顶字母普通话·45键
+  version: "0.1"
+  author:
+    - DGCK81LNN <triluolnn@163.com>
+    - 希顶社区
+  description: |
+    使用希顶字母全键盘布局拼写普通话来输入。
+
+menu:
+  alternative_select_keys: "QWERTYUIOP"
+
+speller:
+  alphabet: "bpmwjqxynz;srldtgkh4v579cfuaoe-,./620831'i"
+  delimiter: " ="
+  algebra:
+    __patch:
+      - xdi8:/pinyin_to_xdi8aho
+      - xdi8:/chat_to_45
+
+translator:
+  dictionary: pinyin_simp
+  prism: xdi8aho_mandarin_45
+  enable_completion: true
+  preedit_format:
+    - "xlit bpmwjqxynz;sr\\[ldtgkh4]v579cfuaoe-,./62083'1i "
+    - xform/=/'/
+  comment_format:
+    - xlit/bpmwjqxynzDsrHNldtgkh45vF7BcfuaoeEAYL62T83V1i//
+    - xform/'//
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  bindings:
+    - { when: has_menu, accept: minus, send: minus }
+    - { when: has_menu, accept: equal, send: equal }
+    - { when: has_menu, accept: comma, send: comma }
+    - { when: has_menu, accept: period, send: period }
+
+recognizer:
+  patterns:
+    uppercase: "^[A-Z][-_+.'0-9A-Za-z]*$"

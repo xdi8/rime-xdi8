@@ -1,0 +1,63 @@
+__include: xdi8.schema:/
+
+schema:
+  schema_id: xdi8_45
+  name: 希顶·45键
+  version: "0.1"
+  author:
+    - DGCK81LNN <triluolnn@163.com>
+    - 希顶社区
+  description: |
+    全键盘〇改希顶语简体字输入方案，支持部首简单模糊匹配，` 键进入普通话反查。
+
+menu:
+  alternative_select_keys: "QWERTYUIOP"
+
+speller:
+  alphabet: "bpmwjqxynz;sr\\[ldtgkh4]v579cfuaoe-,./620831'i"
+  delimiter: " ="
+  algebra:
+    __patch:
+      - xdi8:/spell_xdi8
+      - xdi8:/chat_to_45
+
+translator:
+  dictionary: xdi8
+  prism: xdi8_45
+  spelling_hints: 5
+  enable_completion: true
+  preedit_format: &preedit_alg
+    - "xlit bpmwjqxynz;sr\\[ldtgkh4]v579cfuaoe-,./62083'1i "
+    - xform/=/'/
+  comment_format: &comment_alg
+    - xlit/bpmwjqxynzDsrHNldtgkh45vF7BcfuaoeEAYL62T83V1i//
+    - xform/'//
+
+# 混输
+abc_segmentor:
+  extra_tags:
+    - reverse_lookup
+
+reverse_lookup:
+  dictionary: pinyin_simp
+  prism: xdi8aho_mandarin_45
+  prefix: "`"
+  suffix: "="
+  tips: 〔普通话〕
+  preedit_format: *preedit_alg
+  comment_format: *comment_alg
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  bindings:
+    - { when: has_menu, accept: minus, send: minus }
+    - { when: has_menu, accept: equal, send: equal }
+    - { when: has_menu, accept: comma, send: comma }
+    - { when: has_menu, accept: period, send: period }
+
+recognizer:
+  patterns:
+    uppercase: "^[A-Z][-_+.'0-9A-Za-z]*$"
+    reverse_lookup: "`[a-z]*=?$"
