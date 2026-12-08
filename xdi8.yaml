@@ -61,12 +61,12 @@ pinyin_to_xdi8aho:
     - xform/er$/1/
     # 省略腭音声母后i
     - derive/^(j|q|x|y)i/$1/
-    # 唇化声母转换
-    - xform/du/F/
-    - xform/tu/7/
-    - xform/gu/B/
-    - xform/ku/c/
-    - xform/lu/v/
+    # 唇化声母
+    - derive/du/F/
+    - derive/tu/7/
+    - derive/gu/B/
+    - derive/ku/c/
+    - derive/lu/v/
     # 省略零声母
     - derive/^yE$/E/
     - derive/^[aoeYVL628T1]$/4$&/
