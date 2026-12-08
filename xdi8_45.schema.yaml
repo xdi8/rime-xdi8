@@ -60,4 +60,4 @@ key_binder:
 recognizer:
   patterns:
     uppercase: "^[A-Z][-_+.'0-9A-Za-z]*$"
-    reverse_lookup: "`[a-z]*=?$"
+    reverse_lookup: "`[-',./0-9;\\[-\\]a-z]*=?$"

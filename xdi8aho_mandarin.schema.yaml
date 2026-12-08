@@ -44,7 +44,7 @@ menu:
   alternative_select_keys: "QWUIOP"
 
 speller:
-  alphabet: bpmwjqxynzDsrHNldtgkh45vF7BcfuaoeEAYL62T83V1i
+  alphabet: bpmwjqxynzDsrldtgkh4vF7BcfuaoeEAYL62T83V1i
   delimiter: " '"
   algebra:
     __patch:
